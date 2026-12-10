@@ -1,0 +1,42 @@
+{
+  "recorded_date": "2026-12-10",
+  "contracts": {
+    "passed": 15,
+    "integration_deselected": 1,
+    "fresh_hash_locked_install": true
+  },
+  "native_integration": {
+    "passed": 1,
+    "receipt": "native-runtime.json"
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "production_build": "passed",
+    "browser_scenarios_passed": 10,
+    "retries": 0,
+    "viewports": [
+      320,
+      390,
+      768,
+      1440
+    ]
+  },
+  "sample_run_id": "run_9bf18975912b2235586dc137",
+  "screenshots": {
+    "evidence.png": {
+      "width": 1440,
+      "height": 2069,
+      "sha256": "fae84286425f921d7b558d5762edb8b228443607552474e744a0706700276e25"
+    },
+    "mobile.png": {
+      "width": 390,
+      "height": 2443,
+      "sha256": "71dbf881b8b7f10ad83a27f6016d53ff2cbe1d4361d33648f19f268900b060fc"
+    },
+    "workspace.png": {
+      "width": 1440,
+      "height": 1776,
+      "sha256": "0feaae48fab82f7f46fa5f4c42fa819e650bc979180d901a96a3aed4eaab2f61"
+    }
+  }
+}

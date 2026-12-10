@@ -1,0 +1,13 @@
+﻿run_status,target,target_status,choice,phase,action,cookies,analytics_cookies,signal_requests,local_storage_keys,banner_visible
+completed,Morrow · Consent-gated,expected,accept,before,observed_change,1,0,0,,True
+completed,Morrow · Consent-gated,expected,accept,after,observed_change,3,1,1,ap.analytics | ap.choice,False
+completed,Morrow · Consent-gated,expected,reject,before,observed_change,1,0,0,,True
+completed,Morrow · Consent-gated,expected,reject,after,observed_change,2,0,0,ap.choice,False
+completed,Morrow · Early signal,review,accept,before,observed_change,2,1,1,ap.analytics,True
+completed,Morrow · Early signal,review,accept,after,observed_change,3,1,1,ap.analytics | ap.choice,False
+completed,Morrow · Early signal,review,reject,before,observed_change,2,1,1,ap.analytics,True
+completed,Morrow · Early signal,review,reject,after,observed_change,3,1,0,ap.analytics | ap.choice,False
+completed,Morrow · Unresponsive choices,inconclusive,accept,before,no_observable_change,1,0,0,,True
+completed,Morrow · Unresponsive choices,inconclusive,accept,after,no_observable_change,1,0,0,,True
+completed,Morrow · Unresponsive choices,inconclusive,reject,before,no_observable_change,1,0,0,,True
+completed,Morrow · Unresponsive choices,inconclusive,reject,after,no_observable_change,1,0,0,,True
