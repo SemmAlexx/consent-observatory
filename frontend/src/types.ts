@@ -1,5 +1,10 @@
 export type RunStatus =
-  "queued" | "running" | "completed" | "cancelled" | "failed" | "interrupted";
+  | "queued"
+  | "running"
+  | "completed"
+  | "cancelled"
+  | "failed"
+  | "interrupted";
 export interface CatalogTarget {
   id: string;
   name: string;

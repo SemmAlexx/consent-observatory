@@ -24,7 +24,7 @@ class AuditService:
             fcntl.flock(self.lockfile, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             self.lockfile.close()
-            raise RuntimeError("This data directory is already owned by another AuditPilot process.") from None
+            raise RuntimeError("This data directory is already owned by another Consent Observatory process.") from None
         try:
             self.store.recover()
             for run in self.store.unready():

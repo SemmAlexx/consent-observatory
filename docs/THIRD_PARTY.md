@@ -1,8 +1,6 @@
 # Dependencies and licenses
 
-Review date: **2026-12-10**. Original application code, geometric SVG icons, CSS
-illustration, fixture content and demonstration captures were created for this
-project. No source or assets from the private portfolio projects were copied.
+Review date: **2026-12-10**. Original application code, controlled fixture content (including its existing CSS illustration) and demonstration captures were created for this project. The current application uses Phosphor React 2.1.10 icons under MIT. System fonts are not bundled. The generated concept under docs/design is labelled as a design target, not a browser observation. No source or assets from the private portfolio projects were copied.
 The repository contains no stock photos, external fonts, vendored libraries or
 browser binaries. Original files are covered by the root MIT license.
 

@@ -1,6 +1,6 @@
 # Local demonstration boundaries
 
-AuditPilot 0.1 is a local, single-user demonstration. Keep its loopback binding and
+Consent Observatory 0.1 is a local, single-user demonstration. Keep its loopback binding and
 the bundled target allowlist. It has no authentication and is not packaged as a
 public audit service. Do not expose it through a public tunnel or reverse proxy
 without designing and reviewing the missing deployment controls.

@@ -1,4 +1,4 @@
-# AuditPilot 1.0 — user guide
+# Consent Observatory 1.0 — user guide
 
 A local browser-observation tool that runs controlled consent scenarios, preserves independent accept/reject evidence and exports actual reports.
 

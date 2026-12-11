@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'"
+    />
+    <title>Consent Observatory — experiment record</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Consent Observatory</a>
+      <nav>
+        <a href="#record">Experiment</a><a href="#comparison">Observations</a
+        ><a href="#reproduce">Reproduce</a><a href="{{REPO}}">Repository ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="abstract">
+        <p class="label">Local experiment record / {{VERSION}}</p>
+        <h1>Six browser sessions.<br />Three different outcomes.</h1>
+        <p>{{SUMMARY}}</p>
+        <div class="protocol">
+          <span>3 bundled local targets</span
+          ><span>Independent accept / reject contexts</span
+          ><span>12 actual Chromium PNGs per complete run</span>
+        </div>
+      </section>
+      <section id="record" class="record">
+        <div class="record-title">
+          <h2>01 / Observation workspace</h2>
+          <a href="{{RELEASE}}">Download local release ↗</a>
+        </div>
+        <figure>
+          <a href="{{SCREEN_0}}"
+            ><img
+              src="{{SCREEN_0}}"
+              alt="Actual completed Consent Observatory run with three targets and a real full browser capture"
+          /></a>
+          <figcaption>
+            Actual current application capture. The embedded 1280 × 900 browser
+            observation retains the fixture and consent banner. Click the image
+            to read the full workspace capture.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="comparison">
+        <div class="record-title">
+          <h2>02 / Measured choice states</h2>
+          <span>Synthetic Morrow consent-gated fixture</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Observation</th>
+                <th>Before choice¹</th>
+                <th>After accept</th>
+                <th>After reject</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Observed cookies</th>
+                <td>1</td>
+                <td>3</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <th>Configured analytics cookies</th>
+                <td>0</td>
+                <td>1</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th>Known signal requests</th>
+                <td>0</td>
+                <td>1</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th>Consent banner visible</th>
+                <td>Yes</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          ¹ The workspace Before choice tab shows the accept-flow baseline. The
+          reject flow starts in its own fresh context; its separate baseline is
+          retained in the exports. These are bounded observations of configured
+          fixtures.
+        </p>
+        <div class="comparison">
+          <figure>
+            <img
+              src="{{SCREEN_3}}"
+              alt="Actual consent-gated after-accept observation with one analytics cookie and one signal request"
+            />
+            <figcaption>
+              After accept: actual fixture screenshot and collected metadata.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="{{SCREEN_1}}"
+              alt="Actual independent after-reject observation without analytics cookies or signal requests"
+            />
+            <figcaption>
+              After reject: a separate context, no configured analytics cookie
+              or signal request.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="interpretation">
+        <div>
+          <h2>03 / Keep uncertainty visible</h2>
+          <dl>
+            <dt>Consent-gated → matched pattern</dt>
+            <dd>
+              The configured signal appears after acceptance and remains absent
+              in the independent rejection session.
+            </dd>
+            <dt>Early signal → needs review</dt>
+            <dd>
+              A configured signal occurs before a choice. An analytics cookie
+              remains after rejection; that alone does not prove a new request
+              occurred after the click.
+            </dd>
+            <dt>Unresponsive choices → inconclusive</dt>
+            <dd>
+              The visible controls produce no verified state change. The tool
+              retains the incomplete interpretation instead of calling this a
+              pass.
+            </dd>
+          </dl>
+        </div>
+        <figure>
+          <img
+            src="{{SCREEN_4}}"
+            alt="Actual early-signal rejection state showing one remaining analytics cookie and zero new known signal requests"
+          />
+          <figcaption>
+            Actual early-signal fixture after rejection. The finding
+            distinguishes a remaining cookie from a newly observed request.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="method">
+        <h2>04 / Protocol and boundaries</h2>
+        <div>
+          <p>{{BOUNDARY}}</p>
+          <p>
+            Exports include actual HTML with embedded PNGs, CSV observations and
+            JSON run evidence. Cookie/storage values, request bodies, headers
+            and URL queries are excluded. Run status, cancellation, interrupted
+            work and history are retained.
+          </p>
+          <p>{{STACK}}</p>
+        </div>
+      </section>
+      <section id="reproduce">
+        <h2>05 / Run the experiment locally</h2>
+        <p>
+          Python 3.13+ and Node 26+. Installation downloads the pinned Chromium
+          browser separately. The host must permit its normal browser sandbox.
+        </p>
+        <pre id="install-command">
+git clone https://github.com/SemmAlexx/consent-observatory.git
+cd consent-observatory
+node scripts/product.mjs install
+node scripts/product.mjs start</pre
+        >
+        <button id="copy-command">Copy commands</button
+        ><span id="copy-status" role="status"></span>
+        <p>
+          Open {{LOCAL_URL}}, select the bundled targets and run an observation.
+          No account, provider key or external analytics service is needed.
+        </p>
+        <a href="{{REPO}}/blob/main/docs/USER_GUIDE.md"
+          >Setup and recovery ↗</a
+        >
+        ·
+        <a href="{{REPO}}/blob/main/docs/VERIFICATION.md"
+          >Verification record ↗</a
+        >
+      </section>
+      <details>
+        <summary>
+          Historical 1.0 recording — former AuditPilot name and interface
+        </summary>
+        <p>
+          This original walkthrough preserves the working controlled-fixture
+          flow. The screenshots above show the current 1.2 application.
+        </p>
+        <video controls preload="none" src="{{VIDEO}}"></video>
+      </details>
+    </main>
+    <footer>
+      Consent Observatory · MIT source · Public experiment notes; observation
+      service runs locally.
+    </footer>
+  </body>
+</html>

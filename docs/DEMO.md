@@ -26,7 +26,7 @@ from a design mockup. All pages/data belong to the synthetic local fixture catal
 This is a Chromium viewport capture at 390 pixels, not a physical phone test.
 The captured fixture remains a 1280 × 900 browser observation inside the mobile UI.
 
-<img src="images/mobile.png" width="390" alt="Actual AuditPilot responsive evidence workspace at a 390-pixel viewport">
+<img src="images/mobile.png" width="390" alt="Actual Consent Observatory responsive evidence workspace at a 390-pixel viewport">
 
 ## Saved sample
 

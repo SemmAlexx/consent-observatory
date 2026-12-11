@@ -421,14 +421,10 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to workspace
       </a>
-      <aside className="sidebar">
-        <a className="logo" href="/" aria-label="AuditPilot home">
-          <span className="logo-mark">
-            <Icon name="shield" size={23} />
-          </span>
-          AuditPilot<span className="beta">DEMO</span>
-        </a>
-        <p className="sidebar-label">YOUR WORKSPACE</p>
+      <header className="observatory-masthead">
+        <a className="logo" href="/" aria-label="Consent Observatory home">
+          Consent Observatory
+        </a>{" "}
         <nav aria-label="Workspace navigation">
           {(
             [
@@ -436,14 +432,13 @@ export default function App() {
               ["history", "history", "Run history"],
               ["catalog", "flask", "Fixture catalog"],
             ] as const
-          ).map(([id, icon, title]) => (
+          ).map(([id, _icon, title]) => (
             <button
               key={id}
               className={view === id ? "nav-item selected" : "nav-item"}
               aria-current={view === id ? "page" : undefined}
               onClick={() => setView(id)}
             >
-              <Icon name={icon} />
               {title}
               {id === "history" && (
                 <span className="nav-count">{runs.length}</span>
@@ -451,44 +446,9 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="sidebar-bottom">
-          <div className="local-status">
-            <span className="live-dot" />
-            Local demo workspace
-          </div>
-          <p>
-            Controlled targets.
-            <br />
-            Real browser observations.
-          </p>
-          <a href="/api/openapi.json" target="_blank" rel="noreferrer">
-            API schema <Icon name="external" size={12} />
-          </a>
-          <a
-            href="https://github.com/SemmAlexx/auditpilot"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Source & setup <Icon name="external" size={12} />
-          </a>
-        </div>
-      </aside>
+        <span>Controlled local observations</span>
+      </header>
       <main id="main-content" className="main-content">
-        <div className="workspace-top">
-          <div>
-            <span className="crumb">Workspace</span>
-            <span className="slash">/</span>
-            {view === "workspace"
-              ? "Overview"
-              : view === "history"
-                ? "Run history"
-                : "Fixture catalog"}
-          </div>
-          <span className="mode-pill">
-            <span />
-            Bundled fixtures only
-          </span>
-        </div>
         {connection && (
           <div className="alert error" role="alert">
             <Icon name="warning" />
@@ -501,46 +461,16 @@ export default function App() {
             </button>
           </div>
         )}
-        <header className="page-header">
-          <div>
-            <p className="eyebrow">
-              {view === "history"
-                ? "YOUR OBSERVATION LOG"
-                : view === "catalog"
-                  ? "CONTROLLED LOCAL TARGETS"
-                  : "BROWSER BEHAVIOR, MADE VISIBLE"}
-            </p>
-            <h1>
-              {view === "history"
-                ? "Every run, accounted for."
-                : view === "catalog"
-                  ? "Know what you are testing."
-                  : "Consent behavior, with evidence."}
-            </h1>
+        {view !== "workspace" && (
+          <header className="page-header">
+            <h1>{view === "history" ? "Run history" : "Fixture catalog"}</h1>
             <p>
-              {view === "workspace"
-                ? "Compare what a browser observes before and after a consent choice."
-                : view === "history"
-                  ? "Persistent local history, including cancelled and interrupted work."
-                  : "Three synthetic pages with deliberately different consent behavior."}
+              {view === "history"
+                ? "Persistent local history, including cancelled and interrupted work."
+                : "Three synthetic pages with deliberately different consent behavior."}
             </p>
-          </div>
-          {view === "workspace" && (
-            <button
-              className="button primary run-button"
-              onClick={start}
-              disabled={busy || !chosen.length}
-            >
-              <Icon name="play" size={16} />
-              {busy ? "Please wait…" : "Run audit"}
-            </button>
-          )}
-        </header>
-        <div className="scope-note">
-          <Icon name="info" size={15} />
-          Technical observations on controlled fixtures. This is not a legal
-          compliance verdict.
-        </div>
+          </header>
+        )}
         {view === "catalog" ? (
           <div className="catalog-grid">
             {catalog.map((row) => (
@@ -638,10 +568,44 @@ export default function App() {
           </section>
         ) : (
           <>
+            {run && (
+              <div className="run-heading">
+                <div>
+                  <div className="run-title">
+                    <h1>Audit {shortId(run)}</h1>
+                    <Badge status={run.status} />
+                  </div>
+                  <p className="subtle">
+                    {date(run.created_at)} · {run.target_ids.length} targets ·
+                    separate accept/reject sessions
+                  </p>
+                </div>
+                <div className="run-actions">
+                  {active(run) && (
+                    <button
+                      className="button small danger"
+                      onClick={cancel}
+                      disabled={busy || run.cancel_requested}
+                    >
+                      {run.cancel_requested ? "Stopping…" : "Cancel audit"}
+                    </button>
+                  )}
+                  <Exports run={run} />
+                  <button
+                    className="button primary run-button"
+                    onClick={start}
+                    disabled={busy || !chosen.length}
+                  >
+                    <Icon name="play" size={16} />
+                    {busy ? "Please wait…" : "Run audit"}
+                  </button>
+                </div>
+              </div>
+            )}
             <section className="card setup-card">
               <div className="setup-heading">
                 <div>
-                  <h2>Choose your targets</h2>
+                  <h2>Targets</h2>
                   <p className="subtle">
                     Each choice flow starts in a clean browser session.
                   </p>
@@ -724,10 +688,7 @@ export default function App() {
             )}
             {!run ? (
               <section className="card empty-workspace">
-                <div className="empty-orbit">
-                  <Icon name="shield" size={38} />
-                </div>
-                <h2>Your first audit starts here.</h2>
+                <h1>Your first audit starts here.</h1>
                 <p>
                   Select the bundled fixtures and run an actual Chromium audit.
                   <br />
@@ -745,30 +706,6 @@ export default function App() {
               </section>
             ) : (
               <>
-                <div className="run-heading">
-                  <div>
-                    <div className="run-title">
-                      <h2>Audit {shortId(run)}</h2>
-                      <Badge status={run.status} />
-                    </div>
-                    <p className="subtle">
-                      {date(run.created_at)} · {run.target_ids.length} targets ·
-                      separate accept/reject sessions
-                    </p>
-                  </div>
-                  <div className="run-actions">
-                    {active(run) && (
-                      <button
-                        className="button small danger"
-                        onClick={cancel}
-                        disabled={busy || run.cancel_requested}
-                      >
-                        {run.cancel_requested ? "Stopping…" : "Cancel audit"}
-                      </button>
-                    )}
-                    <Exports run={run} />
-                  </div>
-                </div>
                 {active(run) && (
                   <div className="progress-card" role="status">
                     <div>
@@ -798,49 +735,6 @@ export default function App() {
                     {run.error}
                   </div>
                 )}
-                <div className="summary-grid">
-                  <div className="summary-card">
-                    <span className="summary-icon neutral">
-                      <Icon name="flask" />
-                    </span>
-                    <span>
-                      Targets selected<strong>{run.target_ids.length}</strong>
-                    </span>
-                  </div>
-                  <div className="summary-card">
-                    <span className="summary-icon expected">
-                      <Icon name="check" />
-                    </span>
-                    <span>
-                      Matched pattern
-                      <strong data-testid="expected-count">
-                        {count("expected")}
-                      </strong>
-                    </span>
-                  </div>
-                  <div className="summary-card">
-                    <span className="summary-icon review">
-                      <Icon name="warning" />
-                    </span>
-                    <span>
-                      Needs review
-                      <strong data-testid="review-count">
-                        {count("review")}
-                      </strong>
-                    </span>
-                  </div>
-                  <div className="summary-card">
-                    <span className="summary-icon inconclusive">
-                      <Icon name="info" />
-                    </span>
-                    <span>
-                      Inconclusive
-                      <strong data-testid="inconclusive-count">
-                        {count("inconclusive")}
-                      </strong>
-                    </span>
-                  </div>
-                </div>
                 <div className="results-layout">
                   <section className="card target-list">
                     <div className="list-heading">
@@ -866,6 +760,26 @@ export default function App() {
                         <Icon name="arrow" size={14} />
                       </button>
                     ))}
+                    <div
+                      className="run-outcome"
+                      aria-label="Observed target outcomes"
+                    >
+                      <span>{run.target_ids.length} controlled targets</span>
+                      <span>
+                        <b data-testid="expected-count">{count("expected")}</b>{" "}
+                        matched pattern
+                      </span>
+                      <span>
+                        <b data-testid="review-count">{count("review")}</b>{" "}
+                        needs review
+                      </span>
+                      <span>
+                        <b data-testid="inconclusive-count">
+                          {count("inconclusive")}
+                        </b>{" "}
+                        inconclusive
+                      </span>
+                    </div>
                     <p className="target-list-note">
                       Categories use the configured fixture cookie names and
                       collector route.
@@ -882,7 +796,12 @@ export default function App() {
             <Icon name="shield" size={13} />
             Local evidence. No cookie values stored.
           </span>
-          <span>AuditPilot 0.1 · Controlled demo</span>
+          <span>Consent Observatory 1.2 · Controlled local fixtures</span>
+          <div className="scope-note">
+            <Icon name="info" size={15} />
+            Technical observations on controlled fixtures. This is not a legal
+            compliance verdict.
+          </div>
         </footer>
       </main>
     </div>

@@ -1,6 +1,6 @@
 {
   "slug": "auditpilot",
-  "name": "AuditPilot",
+  "name": "Consent Observatory",
   "tagline": "Consent behavior, with evidence.",
   "summary": "A local browser-observation tool that runs controlled consent scenarios, preserves independent accept/reject evidence and exports actual reports.",
   "stack": "React \u00b7 TypeScript \u00b7 FastAPI \u00b7 SQLite \u00b7 Playwright",
@@ -24,6 +24,14 @@
     [
       "docs/images/mobile.png",
       "Mobile"
+    ],
+    [
+      "docs/images/after-accept.png",
+      "Actual accepted-flow evidence"
+    ],
+    [
+      "docs/images/early-signal.png",
+      "Actual early-signal evidence after rejection"
     ]
   ],
   "video": "docs/walkthrough.webm",
@@ -39,5 +47,7 @@
   "boundary": "Only the three local fixture URLs are supported. This observes configured behavior; it does not scan arbitrary websites or issue a legal/GDPR compliance verdict. One local operator, short observation windows and no authentication.",
   "state": "Runs persist in the private .auditpilot directory. Keep it after stopping the app, or export the actual self-contained reports. Interrupted work remains partial and is not silently replayed.",
   "access": "No account, provider key or external analytics is needed. The host must permit normal sandboxed Chromium execution.",
-  "version": "1.0.0"
+  "version": "1.2.0",
+  "previousName": "AuditPilot",
+  "repositorySlug": "consent-observatory"
 }

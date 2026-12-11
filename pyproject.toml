@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "auditpilot-demo"
-version = "1.0.0"
+version = "1.2.0"
 description = "Local, evidence-based browser behavior audits against three controlled consent fixtures."
 requires-python = ">=3.13"
 license = "MIT"

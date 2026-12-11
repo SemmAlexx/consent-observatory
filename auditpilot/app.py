@@ -74,7 +74,7 @@ def create_app(settings=None):
         yield
         service.stop()
 
-    app = FastAPI(title="AuditPilot", version="0.1.0", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
+    app = FastAPI(title="Consent Observatory", version="1.2.0", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url="/api/openapi.json")
     app.state.store, app.state.service, app.state.settings = store, service, settings
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     app.add_middleware(BodyLimitMiddleware)
@@ -110,7 +110,7 @@ def create_app(settings=None):
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", "version": "0.1.0", "mode": "controlled-local-demo"}
+        return {"status": "ok", "version": "1.2.0", "mode": "controlled-local-demo"}
 
     @app.get("/api/catalog")
     def catalog():
@@ -122,7 +122,7 @@ def create_app(settings=None):
         writer = csv.writer(output, lineterminator="\n")
         writer.writerow(["url"])
         writer.writerows([[row["url"]] for row in settings.catalog()])
-        return Response(output.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="auditpilot-demo-sites.csv"'})
+        return Response(output.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="consent-observatory-targets.csv"'})
 
     @app.post("/api/import")
     def import_csv(body: ImportCsv):
@@ -173,7 +173,7 @@ def create_app(settings=None):
         if path.parent != directory or not path.is_file():
             raise HTTPException(404, "Evidence file not found.")
         types = {".png": "image/png", ".csv": "text/csv", ".html": "text/html", ".json": "application/json"}
-        return FileResponse(path, media_type=types[path.suffix], filename=f"AuditPilot-{run_id}-{filename}" if is_report else None)
+        return FileResponse(path, media_type=types[path.suffix], filename=f"Consent Observatory-{run_id}-{filename}" if is_report else None)
 
     @app.get("/fixtures/{fixture_id}", response_class=HTMLResponse)
     def fixture(fixture_id: str):
@@ -193,7 +193,7 @@ def create_app(settings=None):
     @app.get("/", response_class=HTMLResponse)
     def index():
         if not (web / "index.html").is_file():
-            return HTMLResponse("<h1>AuditPilot frontend is not built</h1><p>Run npm ci --prefix frontend and npm run build --prefix frontend.</p>", status_code=503)
+            return HTMLResponse("<h1>Consent Observatory frontend is not built</h1><p>Run npm ci --prefix frontend and npm run build --prefix frontend.</p>", status_code=503)
         return FileResponse(web / "index.html")
 
     return app

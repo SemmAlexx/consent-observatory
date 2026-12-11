@@ -1,4 +1,4 @@
-# AuditPilot 1.0 — released scope
+# Consent Observatory 1.0 — released scope
 
 ## Delivered product
 

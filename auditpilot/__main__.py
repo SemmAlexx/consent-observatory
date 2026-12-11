@@ -6,7 +6,7 @@ from .config import Settings
 
 
 def main():
-    parser = argparse.ArgumentParser(description="AuditPilot: controlled local browser audits")
+    parser = argparse.ArgumentParser(description="Consent Observatory: controlled local browser audits")
     parser.add_argument("--port", type=int, default=8788)
     parser.add_argument("--data-dir", type=Path, default=Path(".auditpilot"))
     args = parser.parse_args()
