@@ -50,3 +50,9 @@ workflow, not coverage of third-party sites, general CMP detection, legal rules,
 long-delayed requests, every browser or production service operation. HTML/CSV/JSON
 in `sample-report/` are actual exports from the browser suite, with original local
 URLs, timestamps, statuses and screenshots retained.
+
+## Current 1.2 release
+
+**Consent Observatory 1.2.0** uses a distinct working interface: Experiment workspace: independent choice sessions, complete browser captures and bounded findings. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/consent-observatory/actions/runs/48829869134) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+15 domain/contract checks and 10 browser scenarios passed on the implementation commit, plus 1 separate native integration check. Only the three local fixture URLs are supported. This observes configured behavior; it does not scan arbitrary websites or issue a legal/GDPR compliance verdict. One local operator, short observation windows and no authentication.

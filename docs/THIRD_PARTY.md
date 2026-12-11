@@ -33,3 +33,7 @@ not a guarantee of future absence of issues or a substitute for deployment revie
 
 The inventory is a metadata/license review of the exact dependency graph, not a
 legal opinion. No unknown license field was accepted in the reviewed inventories.
+
+## Current 1.2 presentation
+
+Current product screenshots are actual captures of original synthetic local workflows. Generated images under docs/design are labelled visual targets and are not product screenshots or browser evidence. System fonts are not redistributed. The only added locked package relative to the previous main release is Phosphor React 2.1.10 (MIT); other package versions remain unchanged. Original dependency licenses and notices remain applicable.

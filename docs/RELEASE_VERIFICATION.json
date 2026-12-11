@@ -1,52 +1,34 @@
 {
-  "release": "1.0.0",
+  "release": "1.2.0",
   "checked": "2026-12-11",
-  "platform": "macOS Apple Silicon",
-  "scope": "Original complete local workflow; public site is a recorded product walkthrough, not a hosted backend.",
-  "lockedInstallAndProductionBuild": true,
-  "prerequisiteCheck": true,
-  "checks": [
+  "product": "Consent Observatory",
+  "previousName": "AuditPilot",
+  "repositorySlug": "consent-observatory",
+  "concept": "Experiment workspace: independent choice sessions, complete browser captures and bounded findings",
+  "implementationCommit": "b27425bcacb102170e9fa82f20e4f77d35df15f8",
+  "implementationCiRun": "https://github.com/SemmAlexx/auditpilot/actions/runs/48829869134",
+  "ciConclusion": "success",
+  "domainOrContractChecksPassed": 15,
+  "browserScenariosPassed": 10,
+  "additionalNativeIntegrationChecksPassed": 1,
+  "nativeProductionBuildPassed": true,
+  "nativeInAppBrowserFlowsPassed": true,
+  "designQa": "passed",
+  "pairedVisualEvidence": "../design-qa.md",
+  "dependencyChangesComparedWithPreviousMain": [
     {
-      "check": "backend",
-      "exitCode": 0,
-      "summary": [
-        "15 passed, 1 deselected, 1 warning in 0.49s"
-      ]
-    },
-    {
-      "check": "native-integration",
-      "exitCode": 0,
-      "summary": [
-        "1 passed, 15 deselected, 1 warning in 9.12s"
-      ]
-    },
-    {
-      "check": "python-dependencies",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "browser",
-      "exitCode": 0,
-      "summary": [
-        "10 passed (12.2s)"
-      ]
-    },
-    {
-      "check": "npm-audit",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "showcase-build",
-      "exitCode": 0,
-      "summary": []
+      "package": "node_modules/@phosphor-icons/react",
+      "before": null,
+      "after": "2.1.10",
+      "license": "MIT"
     }
   ],
-  "thirdPartyDependencyLocksUnchanged": [
-    "frontend/package-lock.json",
-    "requirements.lock"
-  ],
-  "originalSyntheticPublicExamples": true,
-  "modelEvaluationRetained": null
+  "privateStateExcluded": true,
+  "originalSyntheticExamples": true,
+  "publicCaptures": "Current 1.2 application; real retained state",
+  "video": "Historical 1.0 recording, explicitly labelled with previous interface/name",
+  "previousReleaseRecord": "evidence/release-1.0.0-verification.json",
+  "scope": "Only the three local fixture URLs are supported. This observes configured behavior; it does not scan arbitrary websites or issue a legal/GDPR compliance verdict. One local operator, short observation windows and no authentication.",
+  "finalPublicationGate": "Exact final source CI, source/history secret scan, license/privacy/large-file review, source/archive equality, release download hashes and every live public file are required before completion.",
+  "browserDetail": "Actual sandboxed Chromium fixture observations and frontend workflow. Fifteen contracts plus one native browser/restart integration check."
 }

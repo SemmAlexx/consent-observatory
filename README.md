@@ -1,5 +1,10 @@
 # Consent Observatory
 
+**Current release: [Consent Observatory 1.2.0](https://github.com/SemmAlexx/consent-observatory/releases/tag/v1.2.0).** Experiment workspace: independent choice sessions, complete browser captures and bounded findings. [Current product captures](https://semmalexx.github.io/consent-observatory/) · [Design checks](design-qa.md) · [Name and compatibility](docs/NAME_CHANGE.md).
+
+The full application runs locally. Public pages contain actual captures and a clearly labelled historical 1.0 recording. Only the three local fixture URLs are supported. This observes configured behavior; it does not scan arbitrary websites or issue a legal/GDPR compliance verdict. One local operator, short observation windows and no authentication.
+
+
 **Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/consent-observatory/) · [Download release](https://github.com/SemmAlexx/consent-observatory/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.

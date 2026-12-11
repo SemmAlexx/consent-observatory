@@ -44,3 +44,9 @@ This is an original self-initiated product developed with AI assistance. Public 
 [15 contract checks, one native browser/restart scenario and 10 Chromium workflows](VERIFICATION.md) are described with their actual conditions and limits. The public release walkthrough presents actual captures and a real local recording. It is separate from the locally installed application.
 
 Read [release scope](RELEASE_SCOPE.md), [architecture](ARCHITECTURE.md), the root README and SECURITY.md before adapting the product to other environments. Application code and original synthetic examples use MIT; third-party packages keep their upstream licenses and notices.
+
+## Current 1.2 release
+
+**Consent Observatory 1.2.0** uses a distinct working interface: Experiment workspace: independent choice sessions, complete browser captures and bounded findings. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/consent-observatory/actions/runs/48829869134) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+15 domain/contract checks and 10 browser scenarios passed on the implementation commit, plus 1 separate native integration check. Only the three local fixture URLs are supported. This observes configured behavior; it does not scan arbitrary websites or issue a legal/GDPR compliance verdict. One local operator, short observation windows and no authentication.
