@@ -1,5 +1,9 @@
 # AuditPilot
 
+**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/auditpilot/) · [Download release](https://github.com/SemmAlexx/auditpilot/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+
+The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
+
 **Consent behavior, with evidence.** A working local application that observes a
 browser before and after accept/reject choices, keeps a persistent run history,
 and exports the evidence for review.

@@ -1,0 +1,43 @@
+{
+  "slug": "auditpilot",
+  "name": "AuditPilot",
+  "tagline": "Consent behavior, with evidence.",
+  "summary": "A local browser-observation tool that runs controlled consent scenarios, preserves independent accept/reject evidence and exports actual reports.",
+  "stack": "React \u00b7 TypeScript \u00b7 FastAPI \u00b7 SQLite \u00b7 Playwright",
+  "localUrl": "http://127.0.0.1:8788",
+  "postgres": false,
+  "python": true,
+  "pythonApp": true,
+  "start": [
+    "-m",
+    "auditpilot"
+  ],
+  "screens": [
+    [
+      "docs/images/workspace.png",
+      "Observation workspace"
+    ],
+    [
+      "docs/images/evidence.png",
+      "Browser evidence"
+    ],
+    [
+      "docs/images/mobile.png",
+      "Mobile"
+    ]
+  ],
+  "video": "docs/walkthrough.webm",
+  "guide": "docs/DEMO.md",
+  "verification": "docs/VERIFICATION.md",
+  "checks": "15 contract checks, one native browser/restart scenario and 10 Chromium workflows",
+  "flow": [
+    "Choose from three bundled controlled local consent fixtures.",
+    "Run actual Chromium observations before choice and in separate accept/reject contexts.",
+    "Inspect captured screenshots, cookie metadata, storage key names and network metadata.",
+    "Reopen run history or download the self-contained HTML, CSV and JSON evidence."
+  ],
+  "boundary": "Only the three local fixture URLs are supported. This observes configured behavior; it does not scan arbitrary websites or issue a legal/GDPR compliance verdict. One local operator, short observation windows and no authentication.",
+  "state": "Runs persist in the private .auditpilot directory. Keep it after stopping the app, or export the actual self-contained reports. Interrupted work remains partial and is not silently replayed.",
+  "access": "No account, provider key or external analytics is needed. The host must permit normal sandboxed Chromium execution.",
+  "version": "1.0.0"
+}
